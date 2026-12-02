@@ -1,0 +1,481 @@
+/* Cores principais */
+:root {
+  --azul: #0a1f3d;
+  --dourado: #c9a45c;
+  --bege: #f4eee6;
+  --texto: #2b2b2b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--texto);
+  background: var(--bege);
+  line-height: 1.6;
+}
+
+/* ---------- CABEÇALHO ---------- */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+  background: transparent;
+  z-index: 10;
+  transition: background 0.3s;
+}
+
+header.escuro {
+  background: var(--azul);
+}
+
+.logo {
+  color: white;
+  text-decoration: none;
+  font-size: 28px;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  font-size: 14px;
+  letter-spacing: 4px;
+  margin-left: 8px;
+  border-left: 1px solid var(--dourado);
+  padding-left: 10px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+nav a:hover {
+  color: var(--dourado);
+}
+
+/* link discreto do Grupo LK */
+.group-link {
+  color: var(--dourado);
+  font-size: 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+  padding-left: 18px;
+}
+
+#lang-btn {
+  background: none;
+  border: 1px solid var(--dourado);
+  color: var(--dourado);
+  padding: 3px 10px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+#menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 60px;
+  position: relative;
+  color: white;
+  background-size: cover;
+  background-position: center;
+  /* Troque pelas suas fotos em img/hero1.jpg, hero2.jpg, hero3.jpg */
+  background-image: linear-gradient(rgba(10, 31, 61, 0.4), rgba(10, 31, 61, 0.6)),
+    linear-gradient(135deg, #0b3a66, #1b8aa6 60%, #d9c08a);
+}
+
+.hero-content {
+  max-width: 520px;
+}
+
+.hero h1 {
+  font-size: 52px;
+  font-weight: normal;
+  line-height: 1.15;
+}
+
+.hero p {
+  font-style: italic;
+  font-size: 20px;
+  margin: 20px 0 30px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 26px;
+  border: 1px solid var(--dourado);
+  color: white;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 2px;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.hero-content .btn + .btn {
+  margin-left: 12px;
+}
+
+.btn:hover {
+  background: var(--dourado);
+  color: var(--azul);
+}
+
+.btn-dark {
+  color: var(--azul);
+}
+
+.slider-controls {
+  position: absolute;
+  bottom: 30px;
+  left: 60px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 13px;
+}
+
+.slider-controls button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* ---------- VANTAGEM ---------- */
+.advantage {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  padding: 70px 60px;
+}
+
+.advantage-text {
+  flex: 1;
+}
+
+.small-title {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--dourado);
+  margin-bottom: 12px;
+}
+
+.advantage h2,
+.about h2,
+.contact h2 {
+  font-size: 34px;
+  font-weight: normal;
+  margin-bottom: 18px;
+  color: var(--azul);
+}
+
+.advantage p {
+  margin-bottom: 24px;
+}
+
+.advantage-img {
+  flex: 1;
+  height: 280px;
+  background: linear-gradient(160deg, #e9a24b, #7a4a2a 60%, #1b3a3a);
+  background-size: cover;
+  background-position: center;
+}
+
+/* ---------- BANNERS ---------- */
+.banner {
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 60px;
+  color: white;
+  background-size: cover;
+  background-position: center;
+}
+
+.banner h2 {
+  font-size: 44px;
+  font-weight: normal;
+}
+
+.italic {
+  font-style: italic;
+  font-size: 20px;
+  margin-top: 8px;
+}
+
+.banner-market {
+  background-image: linear-gradient(rgba(10, 31, 61, 0.3), rgba(10, 31, 61, 0.5)),
+    linear-gradient(135deg, #0b3a66, #1b8aa6 60%, #e0cfa0);
+}
+
+.banner-opp {
+  background-image: linear-gradient(rgba(10, 31, 61, 0.4), rgba(10, 31, 61, 0.6)),
+    linear-gradient(135deg, #3b4a6b, #c98a4b);
+}
+
+/* ---------- MERCADO ---------- */
+.market-info {
+  display: flex;
+  gap: 40px;
+  padding: 60px;
+  align-items: center;
+}
+
+.market-info > div:first-child {
+  flex: 2;
+}
+
+.big-text {
+  font-size: 22px;
+  margin-bottom: 24px;
+}
+
+.map-box {
+  flex: 1;
+  height: 200px;
+  background: #ddd3c4;
+  border-radius: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.map-box span {
+  font-size: 32px;
+}
+
+/* ---------- CARDS ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 40px 60px 70px;
+}
+
+.card {
+  background: white;
+  padding-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.card-img {
+  height: 160px;
+  margin-bottom: 16px;
+  background-size: cover;
+  background-position: center;
+}
+
+.img1 { background-image: linear-gradient(135deg, #2f7a5a, #3aa0b5); }
+.img2 { background-image: linear-gradient(135deg, #8a6a3a, #3aa0b5); }
+.img3 { background-image: linear-gradient(135deg, #6a7a8a, #d9b27a); }
+.img4 { background-image: linear-gradient(135deg, #1b8aa6, #e0cfa0); }
+
+.card h3,
+.card p,
+.card a {
+  padding: 0 20px;
+  display: block;
+}
+
+.card h3 {
+  font-weight: normal;
+  color: var(--azul);
+  margin-bottom: 6px;
+}
+
+.card p {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.card a {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--azul);
+  text-decoration: none;
+}
+
+.card a:hover {
+  color: var(--dourado);
+}
+
+/* ---------- ABOUT / CONTATO ---------- */
+.about,
+.contact {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.about {
+  background: white;
+}
+
+.about p,
+.contact > p {
+  max-width: 600px;
+  margin: 0 auto 24px;
+}
+
+.about .btn {
+  color: var(--azul);
+}
+
+form {
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+input,
+textarea {
+  padding: 12px;
+  border: 1px solid #c9bfae;
+  font-family: inherit;
+  font-size: 14px;
+  background: white;
+}
+
+form .btn {
+  color: var(--azul);
+}
+
+#form-msg {
+  color: var(--azul);
+  font-size: 14px;
+}
+
+/* ---------- RODAPÉ ---------- */
+footer {
+  background: var(--azul);
+  color: white;
+  text-align: center;
+  padding: 50px 20px;
+  font-size: 14px;
+}
+
+footer h3 {
+  font-weight: normal;
+  letter-spacing: 4px;
+  margin-bottom: 12px;
+}
+
+footer a {
+  display: inline-block;
+  margin: 14px 0;
+  color: var(--dourado);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.copy {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-top: 16px;
+}
+
+/* ---------- CELULAR ---------- */
+@media (max-width: 800px) {
+  header {
+    padding: 14px 20px;
+    background: var(--azul);
+  }
+
+  #menu-btn {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    background: var(--azul);
+    padding: 20px;
+  }
+
+  nav.aberto {
+    display: flex;
+  }
+
+  .group-link {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .hero {
+    padding: 0 24px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .slider-controls {
+    left: 24px;
+  }
+
+  .advantage,
+  .market-info {
+    flex-direction: column;
+    padding: 40px 24px;
+  }
+
+  .advantage-img,
+  .map-box {
+    width: 100%;
+  }
+
+  .banner {
+    padding: 0 24px;
+  }
+
+  .banner h2 {
+    font-size: 32px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    padding: 30px 24px;
+  }
+}
