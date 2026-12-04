@@ -4,6 +4,7 @@
   --dourado: #c9a45c;
   --bege: #f4eee6;
   --texto: #2b2b2b;
+
 }
 
 * {
@@ -33,7 +34,7 @@ header {
   justify-content: space-between;
   align-items: center;
   padding: 18px 40px;
-  background: transparent;
+  background: rgba(10, 31, 61, 0.61);
   z-index: 10;
   transition: background 0.3s;
 }
@@ -110,13 +111,23 @@ nav a:hover {
   color: white;
   background-size: cover;
   background-position: center;
-  /* Troque pelas suas fotos em img/hero1.jpg, hero2.jpg, hero3.jpg */
-  background-image: linear-gradient(rgba(10, 31, 61, 0.4), rgba(10, 31, 61, 0.6)),
-    linear-gradient(135deg, #0b3a66, #1b8aa6 60%, #d9c08a);
+  background-image: linear-gradient(rgba(7, 19, 38, 0.274), rgba(7, 19, 38, 0.37)),
+    url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRt0qpkFPxfiakF2wkZ1mYV5Yn50aR5tvbUYy2ayQNjbQ&s=10);
+}
+
+.hero.slide-2 {
+  background-image: linear-gradient(rgba(7, 19, 38, 0.274), rgba(7, 19, 38, 0.37)),
+    url(https://content.skyscnr.com/m/197d5286d983395c/original/eyeem_83702323-jpg.jpg?resize=1224%3Aauto);
+}
+
+.hero.slide-3 {
+  background-image: linear-gradient(rgba(7, 19, 38, 0.274), rgba(7, 19, 38, 0.37)),
+    url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREbv1c3rUmVcln2FwQuvVrNNGoxixvpuu8I0kTvXwJ9nzmTLKhrmzDUBc&s=10);
 }
 
 .hero-content {
   max-width: 520px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
 }
 
 .hero h1 {
@@ -144,8 +155,19 @@ nav a:hover {
   font-family: inherit;
 }
 
-.hero-content .btn + .btn {
-  margin-left: 12px;
+.hero-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12px;
+}
+
+.hero-actions .btn {
+  white-space: nowrap;
+  padding: 12px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  background: rgba(7, 19, 38, 0.72);
+  border-color: #e2c47e;
 }
 
 .btn:hover {
@@ -165,6 +187,7 @@ nav a:hover {
   align-items: center;
   gap: 15px;
   font-size: 13px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
 }
 
 .slider-controls button {
