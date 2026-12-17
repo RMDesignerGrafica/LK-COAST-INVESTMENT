@@ -15,14 +15,25 @@ window.onscroll = function () {
 
 // ---------- Menu do celular ----------
 menuBtn.onclick = function () {
-  menu.classList.toggle("aberto");
+  var aberto = menu.classList.toggle("aberto");
+  menuBtn.setAttribute("aria-expanded", aberto);
+  menuBtn.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+  menuBtn.innerText = aberto ? "×" : "☰";
 };
 
 // fecha o menu ao clicar em um link
 var links = menu.getElementsByTagName("a");
+
+function fecharMenu() {
+  menu.classList.remove("aberto");
+  menuBtn.setAttribute("aria-expanded", "false");
+  menuBtn.setAttribute("aria-label", "Abrir menu");
+  menuBtn.innerText = "☰";
+}
+
 for (var i = 0; i < links.length; i++) {
   links[i].onclick = function () {
-    menu.classList.remove("aberto");
+    fecharMenu();
   };
 }
 
@@ -60,6 +71,32 @@ setInterval(function () {
 }, 6000);
 
 // ---------- Formulário de contato ----------
+var recipientOptions = document.querySelectorAll('input[name="recipient"]');
+var contactImage = document.querySelector(".contact-img");
+
+recipientOptions.forEach(function (option) {
+  option.addEventListener("change", function () {
+    contactImage.src = option.dataset.image;
+    contactImage.alt = option.dataset.imageAlt;
+  });
+});
+
+var potentialModal = document.getElementById("potential-modal");
+
+document.getElementById("open-potential").addEventListener("click", function () {
+  potentialModal.showModal();
+});
+
+document.getElementById("close-potential").addEventListener("click", function () {
+  potentialModal.close();
+});
+
+potentialModal.addEventListener("click", function (event) {
+  if (event.target === potentialModal) {
+    potentialModal.close();
+  }
+});
+
 document.getElementById("contact-form").onsubmit = function (e) {
   e.preventDefault();
   var nome = document.getElementById("name").value.trim();

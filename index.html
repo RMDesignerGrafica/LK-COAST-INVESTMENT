@@ -2,16 +2,18 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>LK Coast Investment</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsividade.css">
+  <link rel="stylesheet" href="responsividade-iphone.css">
 </head>
 <body>
 
   <header id="header">
     <a href="#home" class="logo">LK <span>COAST INVESTMENT</span></a>
 
-    <button id="menu-btn" aria-label="Abrir menu">☰</button>
+    <button id="menu-btn" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false">☰</button>
 
     <nav id="menu">
       <a href="#home">Início</a>
@@ -28,7 +30,7 @@
       <p id="hero-text">Investimentos e Desenvolvimento Imobiliário</p>
       <div class="hero-actions">
         <a href="#opportunities" class="btn">Conheça as Oportunidades →</a>
-        <a href="#opportunities" class="btn">Conheça as Oportunidades →</a>
+        <a href="#opportunities" class="btn">Conheça a Nossa Visão →</a>
       </div>
     </div>
     <div class="slider-controls">
@@ -39,14 +41,16 @@
   </section>
 
   <!-- VANTAGEM -->
-  <section class="advantage">
+  <section id="advantages" class="advantage">
     <div class="advantage-text">
       <p class="small-title">A VANTAGEM LK</p>
       <h2>Um destino único.<br>Oportunidades excepcionais.</h2>
       <p>A costa nordeste do Brasil oferece uma combinação rara de beleza natural, localização estratégica e forte potencial de crescimento — um ambiente ideal para investimentos de longo prazo.</p>
       <a href="#about" class="btn btn-dark">Conheça Nossa Visão →</a>
     </div>
-    <div class="advantage-img"></div>
+    <div class="advantage-img">
+      <img src="https://content.skyscnr.com/m/197d5286d983395c/original/eyeem_83702323-jpg.jpg?resize=1224%3Aauto" alt="Paisagem costeira do Nordeste brasileiro">
+    </div>
   </section>
 
   <!-- MERCADO -->
@@ -56,13 +60,17 @@
       <p class="italic">Costa Nordeste do Brasil</p>
     </div>
     <div class="market-info">
-      <div>
-        <p class="big-text">Uma região de beleza natural extraordinária, com crescente demanda por imóveis de alto padrão, turismo e hospitalidade.</p>
-        <p>De Preá a Jericoacoara, Icaraizinho de Amontada e além, o litoral do Ceará se destaca como um dos destinos mais promissores para investidores internacionais.</p>
+      <div class="market-copy">
+        <h2>Potencial do litoral cearense</h2>
+        <p class="big-text">A costa do Ceará combina beleza natural com crescente interesse por imóveis de alto padrão, turismo e hospitalidade.</p>
+        <p>De Preá a Jericoacoara e Icaraizinho de Amontada, a região oferece oportunidades para projetos imobiliários e turísticos de longo prazo, incluindo empreendimentos residenciais, resorts, hotelaria e parcerias estratégicas alinhadas ao potencial do litoral cearense.</p>
+        <div class="market-actions">
+          <a href="#contact" class="btn btn-dark">Tire suas dúvidas</a>
+          <button type="button" class="btn btn-dark" id="open-potential">Conheça as vantagens sobre o Nordeste</button>
+        </div>
       </div>
       <div class="map-box">
-        <span>📍</span>
-        <p>Ceará (Brasil)</p>
+        <img src="Midia/Localiza%C3%A7%C3%A3o.jpeg" alt="Mapa de localização do Ceará, Brasil">
       </div>
     </div>
   </section>
@@ -106,7 +114,7 @@
   <section id="about" class="about">
     <p class="small-title">QUEM SOMOS</p>
     <h2>Nossa Fundação</h2>
-    <p>A LK Coast Investment está conectada à visão empreendedora e à experiência empresarial do Grupo LK.</p>
+    <p>A LK Coast Investment está conectada à visão empreendedora e à experiência empresarial do Grupo LK. Essa ligação orienta nossa busca por oportunidades no litoral nordestino e inspira o desenvolvimento de projetos imobiliários e turísticos com visão estratégica, planejamento e foco em valor duradouro.</p>
     <a href="https://www.example.com" target="_blank" class="btn">Conheça o Grupo LK ↗</a>
   </section>
 
@@ -117,15 +125,15 @@
     <fieldset class="recipient-options">
       <legend>Selecione para qual área deseja enviar:</legend>
       <label class="recipient-option">
-        <input type="radio" name="recipient" value="info@lkcoastalinvestments.com" form="contact-form" required>
+        <input type="radio" name="recipient" value="info@lkcoastalinvestments.com" form="contact-form" data-image="Midia/Email%201.jpeg" data-image-alt="Imagem do contato institucional" required checked>
         <span>Contato institucional<small>info@lkcoastalinvestments.com</small></span>
       </label>
       <label class="recipient-option">
-        <input type="radio" name="recipient" value="investments@lkcoastalinvestments.com" form="contact-form">
+        <input type="radio" name="recipient" value="investments@lkcoastalinvestments.com" form="contact-form" data-image="Midia/Email%202.jpeg" data-image-alt="Imagem de investimentos e oportunidades">
         <span>Investimentos e oportunidades<small>investments@lkcoastalinvestments.com</small></span>
       </label>
       <label class="recipient-option">
-        <input type="radio" name="recipient" value="darjan.souza@lkcoastalinvestments.com" form="contact-form">
+        <input type="radio" name="recipient" value="darjan.souza@lkcoastalinvestments.com" form="contact-form" data-image="Midia/email%203.jpeg" data-image-alt="Imagem da diretoria">
         <span>Diretoria<small>darjan.souza@lkcoastalinvestments.com</small></span>
       </label>
     </fieldset>
@@ -138,7 +146,7 @@
         <button type="submit" class="btn">Enviar</button>
         <p id="form-msg" aria-live="polite"></p>
       </form>
-      <img class="contact-img" src="https://content.skyscnr.com/m/197d5286d983395c/original/eyeem_83702323-jpg.jpg?resize=1224%3Aauto" alt="Paisagem costeira do Nordeste brasileiro">
+      <img class="contact-img" src="Midia/Email%201.jpeg" alt="Imagem do contato institucional">
     </div>
   </section>
 
@@ -151,6 +159,16 @@
     <p class="copy">© 2026 LK Coast Investment<br>Todos os direitos reservados.</p>
   </footer>
 
+  <dialog class="pdf-modal" id="potential-modal" aria-labelledby="potential-modal-title">
+    <div class="pdf-modal-header">
+      <h2 id="potential-modal-title">Potencial do Litoral Cearense</h2>
+      <button type="button" class="pdf-modal-close" id="close-potential" aria-label="Fechar apresentação">×</button>
+    </div>
+    <iframe src="Midia/Potencial%20do%20Litoral%20Cearense.pdf" title="Apresentação sobre o potencial do litoral cearense"></iframe>
+  </dialog>
+
   <script src="script.js"></script>
+  <script>window.gtranslateSettings = {"default_language":"en","languages":["en","it","es","pt"],"wrapper_selector":".gtranslate_wrapper","alt_flags":{"en":"usa","pt":"brazil"}}</script>
+  <script src="https://cdn.gtranslate.net/widgets/latest/flags.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,410 @@
+html {
+  scroll-padding-top: 84px;
+}
+
+@media (max-width: 1100px) {
+  header {
+    padding: 14px 24px;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+
+  .logo span {
+    margin-left: 6px;
+    padding-left: 8px;
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+
+  nav {
+    gap: 14px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .group-link {
+    padding-left: 10px;
+  }
+}
+
+@media (max-width: 1000px) {
+  header {
+    padding: 14px 20px;
+    background: var(--azul);
+  }
+
+  .logo {
+    position: relative;
+    z-index: 12;
+  }
+
+  #menu-btn {
+    display: grid;
+    position: relative;
+    z-index: 12;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    font-size: 36px;
+    line-height: 1;
+  }
+
+  nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: auto;
+    width: min(84vw, 360px);
+    height: 90vh;
+    height: 90svh;
+    max-height: none;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 4px;
+    overflow-y: auto;
+    padding: calc(72px + env(safe-area-inset-top)) 24px 24px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0;
+    background: rgba(10, 31, 61, 0.82);
+    backdrop-filter: blur(8px);
+    box-shadow: -12px 0 30px rgba(0, 0, 0, 0.24);
+    transform: translateX(100%);
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 11;
+    transition: transform 0.32s ease, visibility 0.32s ease;
+  }
+
+  nav.aberto {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  nav a {
+    align-self: flex-start;
+    width: fit-content;
+    padding: 14px 0;
+    text-align: left;
+    font-size: 17px;
+  }
+
+  nav a::after {
+    bottom: 8px;
+  }
+
+  .group-link {
+    margin-top: 10px;
+    padding: 14px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    border-left: 0;
+    font-size: 15px;
+    text-align: left;
+  }
+
+  .group-link::after {
+    bottom: -4px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 112px 32px 100px;
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: 640px;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 6vw, 48px);
+  }
+
+  .hero-actions {
+    flex-wrap: wrap;
+  }
+
+  .hero-actions .btn {
+    white-space: normal;
+  }
+
+  .slider-controls {
+    bottom: 28px;
+    left: 32px;
+  }
+
+  .advantage,
+  .market-info {
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    padding: 52px 32px;
+  }
+
+  .advantage-text,
+  .market-copy {
+    flex: 0 1 auto;
+    width: 100%;
+    max-width: 720px;
+  }
+
+  .advantage-img {
+    flex: none;
+    width: 100%;
+    max-width: 720px;
+    height: clamp(240px, 42vw, 360px);
+  }
+
+  .map-box {
+    flex: none;
+    width: 100%;
+    max-width: 500px;
+    align-self: center;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 36px 32px 56px;
+  }
+
+  .contact-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .contact-img {
+    width: 100%;
+    max-width: 720px;
+    height: 300px;
+    aspect-ratio: auto;
+    align-self: center;
+  }
+
+  .recipient-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  html {
+    scroll-padding-top: 72px;
+  }
+
+  header {
+    padding: 12px 18px;
+  }
+
+  .logo {
+    font-size: 20px;
+    letter-spacing: 1.5px;
+  }
+
+  .logo span {
+    margin-left: 4px;
+    padding-left: 6px;
+    font-size: 10px;
+    letter-spacing: 1.4px;
+  }
+
+  #menu-btn {
+    width: 48px;
+    height: 48px;
+    font-size: 36px;
+  }
+
+  nav {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .hero {
+    padding: calc(96px + env(safe-area-inset-top)) 22px
+      calc(92px + env(safe-area-inset-bottom));
+  }
+
+  .hero h1 {
+    font-size: clamp(30px, 8.5vw, 40px);
+  }
+
+  .hero p {
+    margin: 16px 0 24px;
+    font-size: 17px;
+  }
+
+  .hero-actions {
+    width: 100%;
+    max-width: 320px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 11px;
+    letter-spacing: 0.8px;
+    text-align: center;
+  }
+
+  .slider-controls {
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    left: 22px;
+  }
+
+  .advantage,
+  .market-info {
+    gap: 28px;
+    padding: 44px 22px;
+  }
+
+  .advantage h2,
+  .market-copy h2,
+  .about h2,
+  .contact h2 {
+    font-size: clamp(28px, 7.2vw, 34px);
+    line-height: 1.2;
+  }
+
+  .advantage-img {
+    height: clamp(220px, 68vw, 280px);
+  }
+
+  .banner {
+    height: auto;
+    min-height: 240px;
+    padding: 80px 22px 40px;
+  }
+
+  .banner h2 {
+    font-size: clamp(27px, 7.5vw, 36px);
+    line-height: 1.2;
+  }
+
+  .italic {
+    font-size: 17px;
+  }
+
+  .market-copy {
+    max-width: none;
+  }
+
+  .big-text {
+    font-size: 19px;
+  }
+
+  .market-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .market-actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .map-box {
+    max-width: 420px;
+    border-radius: 28px;
+  }
+
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 28px 22px 44px;
+  }
+
+  .card-img {
+    height: 190px;
+  }
+
+  .about,
+  .contact {
+    padding: 64px 22px;
+  }
+
+  .recipient-options {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .recipient-option span {
+    min-height: 68px;
+  }
+
+  input,
+  textarea {
+    font-size: 16px;
+  }
+
+  .contact-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .contact-img {
+    width: 100%;
+    height: clamp(200px, 58vw, 260px);
+    max-width: none;
+    aspect-ratio: auto;
+    align-self: stretch;
+  }
+
+  form .btn {
+    min-height: 48px;
+  }
+
+  .pdf-modal {
+    width: 96vw;
+    height: 90vh;
+    height: 90svh;
+  }
+
+  .pdf-modal-header {
+    padding: 10px 14px;
+  }
+
+  .pdf-modal-header h2 {
+    font-size: 16px;
+  }
+
+  footer {
+    padding: 40px 20px;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 88px 36px 76px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .hero p {
+    margin: 12px 0 18px;
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  nav,
+  nav a,
+  nav a::after {
+    transition: none;
+  }
+}

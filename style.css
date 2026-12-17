@@ -65,14 +65,36 @@ nav {
 }
 
 nav a {
+  position: relative;
+  display: inline-block;
   color: white;
   text-decoration: none;
   font-size: 13px;
   letter-spacing: 1px;
+  transition: color 0.25s ease;
 }
 
-nav a:hover {
+nav a::after {
+  position: absolute;
+  right: 0;
+  bottom: -4px;
+  left: 0;
+  height: 1px;
+  background: var(--dourado);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
   color: var(--dourado);
+}
+
+nav a:hover::after,
+nav a:focus-visible::after {
+  transform: scaleX(1);
 }
 
 /* link discreto do Grupo LK */
@@ -112,17 +134,17 @@ nav a:hover {
   background-size: cover;
   background-position: center;
   background-image: linear-gradient(rgba(7, 19, 38, 0.274), rgba(7, 19, 38, 0.37)),
-    url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRt0qpkFPxfiakF2wkZ1mYV5Yn50aR5tvbUYy2ayQNjbQ&s=10);
+    url("Midia/Slide%201.jpeg");
 }
 
 .hero.slide-2 {
   background-image: linear-gradient(rgba(7, 19, 38, 0.274), rgba(7, 19, 38, 0.37)),
-    url(https://content.skyscnr.com/m/197d5286d983395c/original/eyeem_83702323-jpg.jpg?resize=1224%3Aauto);
+    url("Midia/Slide%202.jpeg");
 }
 
 .hero.slide-3 {
   background-image: linear-gradient(rgba(7, 19, 38, 0.274), rgba(7, 19, 38, 0.37)),
-    url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREbv1c3rUmVcln2FwQuvVrNNGoxixvpuu8I0kTvXwJ9nzmTLKhrmzDUBc&s=10);
+    url("Midia/Slide%203.jpeg");
 }
 
 .hero-content {
@@ -218,6 +240,7 @@ nav a:hover {
 }
 
 .advantage h2,
+.market-copy h2,
 .about h2,
 .contact h2 {
   font-size: 34px;
@@ -233,9 +256,19 @@ nav a:hover {
 .advantage-img {
   flex: 1;
   height: 280px;
+  min-width: 0;
+  overflow: hidden;
   background: linear-gradient(160deg, #e9a24b, #7a4a2a 60%, #1b3a3a);
   background-size: cover;
   background-position: center;
+}
+
+.advantage-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 /* ---------- BANNERS ---------- */
@@ -268,19 +301,21 @@ nav a:hover {
 
 .banner-opp {
   background-image: linear-gradient(rgba(10, 31, 61, 0.4), rgba(10, 31, 61, 0.6)),
-    linear-gradient(135deg, #3b4a6b, #c98a4b);
+    linear-gradient(135deg, #3b4a6b, #0b215e);
 }
 
 /* ---------- MERCADO ---------- */
 .market-info {
   display: flex;
+  justify-content: space-between;
   gap: 40px;
   padding: 60px;
   align-items: center;
 }
 
-.market-info > div:first-child {
-  flex: 2;
+.market-copy {
+  flex: 1;
+  max-width: 480px;
 }
 
 .big-text {
@@ -288,20 +323,83 @@ nav a:hover {
   margin-bottom: 24px;
 }
 
-.map-box {
-  flex: 1;
-  height: 200px;
-  background: #ddd3c4;
-  border-radius: 40px;
+.market-actions {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
 }
 
-.map-box span {
-  font-size: 32px;
+.pdf-modal {
+  width: min(92vw, 1100px);
+  height: 85vh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: white;
+  color: var(--texto);
+}
+
+.pdf-modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.pdf-modal::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.pdf-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  background: var(--azul);
+  color: white;
+}
+
+.pdf-modal-header h2 {
+  margin: 0;
+  color: white;
+  font-size: 20px;
+  font-weight: normal;
+}
+
+.pdf-modal-close {
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pdf-modal iframe {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+}
+
+.map-box {
+  flex: 0 1 500px;
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 1;
+  background: #e6e6e6;
+  border-radius: 40px;
+  overflow: hidden;
+}
+
+.map-box img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 /* ---------- CARDS ---------- */
@@ -325,10 +423,10 @@ nav a:hover {
   background-position: center;
 }
 
-.img1 { background-image: linear-gradient(135deg, #2f7a5a, #3aa0b5); }
-.img2 { background-image: linear-gradient(135deg, #8a6a3a, #3aa0b5); }
-.img3 { background-image: linear-gradient(135deg, #6a7a8a, #d9b27a); }
-.img4 { background-image: linear-gradient(135deg, #1b8aa6, #e0cfa0); }
+.img1 { background-image: url("Midia/Loteamento.jpeg"); }
+.img2 { background-image: url("Midia/Resorts.jpeg"); }
+.img3 { background-image: url("Midia/Desenvolvimento%20Imobili%C3%A1rio.jpeg"); }
+.img4 { background-image: url("Midia/Empreendimentos%20Conjuntos%20e%20Parcerias.jpeg"); }
 
 .card h3,
 .card p,
@@ -475,8 +573,9 @@ textarea {
 .contact-img {
   display: block;
   width: 100%;
-  min-height: 100%;
-  max-height: 440px;
+  height: 310px;
+  aspect-ratio: 4 / 3;
+  align-self: start;
   object-fit: cover;
 }
 
@@ -516,88 +615,4 @@ footer a {
   font-size: 12px;
   opacity: 0.7;
   margin-top: 16px;
-}
-
-/* ---------- CELULAR ---------- */
-@media (max-width: 800px) {
-  header {
-    padding: 14px 20px;
-    background: var(--azul);
-  }
-
-  #menu-btn {
-    display: block;
-  }
-
-  nav {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    flex-direction: column;
-    background: var(--azul);
-    padding: 20px;
-  }
-
-  nav.aberto {
-    display: flex;
-  }
-
-  .group-link {
-    border-left: none;
-    padding-left: 0;
-  }
-
-  .hero {
-    padding: 0 24px;
-  }
-
-  .hero h1 {
-    font-size: 36px;
-  }
-
-  .slider-controls {
-    left: 24px;
-  }
-
-  .advantage,
-  .market-info {
-    flex-direction: column;
-    padding: 40px 24px;
-  }
-
-  .contact-content {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .advantage-img,
-  .map-box {
-    width: 100%;
-  }
-
-  .contact-img {
-    min-height: 260px;
-    max-height: 320px;
-  }
-
-  .banner {
-    padding: 0 24px;
-  }
-
-  .banner h2 {
-    font-size: 32px;
-  }
-
-  .cards {
-    grid-template-columns: 1fr;
-    padding: 30px 24px;
-  }
-}
-
-@media (max-width: 600px) {
-  .recipient-options {
-    grid-template-columns: 1fr;
-  }
 }
