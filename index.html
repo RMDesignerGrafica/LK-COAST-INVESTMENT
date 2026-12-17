@@ -8,7 +8,6 @@
 </head>
 <body>
 
-  <!-- CABEÇALHO -->
   <header id="header">
     <a href="#home" class="logo">LK <span>COAST INVESTMENT</span></a>
 
@@ -23,8 +22,6 @@
       <a href="https://www.example.com" target="_blank" class="group-link">LK Group - Aluminglass ↗</a>
     </nav>
   </header>
-
-  <!-- HERO (slider simples) -->
   <section id="home" class="hero">
     <div class="hero-content">
       <h1 id="hero-title">Investimentos Costeiros Estratégicos no Brasil</h1>
@@ -117,13 +114,32 @@
   <section id="contact" class="contact">
     <h2>Contato</h2>
     <p>Conte-nos sobre seu interesse e nossa equipe entrará em contato.</p>
-    <form id="contact-form">
-      <input type="text" id="name" placeholder="Nome">
-      <input type="email" id="email" placeholder="E-mail">
-      <textarea id="message" rows="4" placeholder="Mensagem"></textarea>
-      <button type="submit" class="btn">Enviar</button>
-      <p id="form-msg"></p>
-    </form>
+    <fieldset class="recipient-options">
+      <legend>Selecione para qual área deseja enviar:</legend>
+      <label class="recipient-option">
+        <input type="radio" name="recipient" value="info@lkcoastalinvestments.com" form="contact-form" required>
+        <span>Contato institucional<small>info@lkcoastalinvestments.com</small></span>
+      </label>
+      <label class="recipient-option">
+        <input type="radio" name="recipient" value="investments@lkcoastalinvestments.com" form="contact-form">
+        <span>Investimentos e oportunidades<small>investments@lkcoastalinvestments.com</small></span>
+      </label>
+      <label class="recipient-option">
+        <input type="radio" name="recipient" value="darjan.souza@lkcoastalinvestments.com" form="contact-form">
+        <span>Diretoria<small>darjan.souza@lkcoastalinvestments.com</small></span>
+      </label>
+    </fieldset>
+    <div class="contact-content">
+      <form id="contact-form">
+        <input type="text" id="name" placeholder="Nome" autocomplete="name" required>
+        <input type="email" id="email" placeholder="E-mail" autocomplete="email" required>
+        <input type="tel" id="phone" placeholder="Telefone" autocomplete="tel" required>
+        <textarea id="message" rows="4" placeholder="Mensagem (opcional)"></textarea>
+        <button type="submit" class="btn">Enviar</button>
+        <p id="form-msg" aria-live="polite"></p>
+      </form>
+      <img class="contact-img" src="https://content.skyscnr.com/m/197d5286d983395c/original/eyeem_83702323-jpg.jpg?resize=1224%3Aauto" alt="Paisagem costeira do Nordeste brasileiro">
+    </div>
   </section>
 
   <!-- RODAPÉ -->

@@ -62,14 +62,21 @@ setInterval(function () {
 // ---------- Formulário de contato ----------
 document.getElementById("contact-form").onsubmit = function (e) {
   e.preventDefault();
-  var nome = document.getElementById("name").value;
-  var email = document.getElementById("email").value;
+  var nome = document.getElementById("name").value.trim();
+  var email = document.getElementById("email").value.trim();
+  var telefone = document.getElementById("phone").value.trim();
+  var destinatario = document.querySelector('input[name="recipient"]:checked').value;
+  var mensagem = document.getElementById("message").value.trim();
   var msg = document.getElementById("form-msg");
 
-  if (nome == "" || email == "") {
-    msg.innerText = "Por favor, informe seu nome e e-mail.";
-  } else {
-    msg.innerText = "Obrigado, " + nome + ". Entraremos em contato em breve.";
-    this.reset();
-  }
+  var assunto = encodeURIComponent("Contato pelo site — " + nome);
+  var corpo = encodeURIComponent(
+    "Nome: " + nome +
+    "\nE-mail: " + email +
+    "\nTelefone: " + telefone +
+    "\n\nMensagem:\n" + (mensagem || "Sem mensagem adicional.")
+  );
+
+  msg.innerText = "Abrindo seu aplicativo de e-mail para enviar a mensagem...";
+  window.location.href = "mailto:" + destinatario + "?subject=" + assunto + "&body=" + corpo;
 };

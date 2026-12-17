@@ -376,13 +376,74 @@ nav a:hover {
   margin: 0 auto 24px;
 }
 
+.recipient-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 1100px;
+  margin: 0 auto 24px;
+  border: 0;
+  text-align: left;
+}
+
+.recipient-options legend {
+  grid-column: 1 / -1;
+  margin-bottom: 10px;
+  color: var(--azul);
+  font-size: 14px;
+}
+
+.recipient-option {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.recipient-option input[type="radio"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+}
+
+.recipient-option span {
+  display: flex;
+  min-height: 72px;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px;
+  border: 1px solid #c9bfae;
+  background: white;
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 14px;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.recipient-option small {
+  margin-top: 4px;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.recipient-option input:checked + span {
+  border-color: var(--azul);
+  background: var(--azul);
+  color: white;
+}
+
+.recipient-option input:focus-visible + span {
+  outline: 2px solid var(--dourado);
+  outline-offset: 2px;
+}
+
 .about .btn {
   color: var(--azul);
 }
 
 form {
-  max-width: 500px;
-  margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -395,6 +456,28 @@ textarea {
   font-family: inherit;
   font-size: 14px;
   background: white;
+}
+
+.contact-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: stretch;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.contact-content form {
+  width: 100%;
+}
+
+.contact-img {
+  display: block;
+  width: 100%;
+  min-height: 100%;
+  max-height: 440px;
+  object-fit: cover;
 }
 
 form .btn {
@@ -484,9 +567,19 @@ footer a {
     padding: 40px 24px;
   }
 
+  .contact-content {
+    display: flex;
+    flex-direction: column;
+  }
+
   .advantage-img,
   .map-box {
     width: 100%;
+  }
+
+  .contact-img {
+    min-height: 260px;
+    max-height: 320px;
   }
 
   .banner {
@@ -500,5 +593,11 @@ footer a {
   .cards {
     grid-template-columns: 1fr;
     padding: 30px 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .recipient-options {
+    grid-template-columns: 1fr;
   }
 }
