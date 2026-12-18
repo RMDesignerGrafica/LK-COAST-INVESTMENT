@@ -65,6 +65,105 @@ document.getElementById("prev").onclick = function () {
   mostrarSlide();
 };
 
+// ---------- Locais de investimento ----------
+var locationTabs = document.querySelectorAll(".location-tab");
+
+locationTabs.forEach(function (tab) {
+  tab.addEventListener("click", function () {
+    locationTabs.forEach(function (otherTab) {
+      var selected = otherTab === tab;
+      otherTab.classList.toggle("active", selected);
+      otherTab.setAttribute("aria-selected", selected);
+      otherTab.tabIndex = selected ? 0 : -1;
+    });
+
+    document.querySelectorAll(".location-panel").forEach(function (panel) {
+      panel.hidden = panel.dataset.panel !== tab.dataset.location;
+    });
+  });
+
+  tab.addEventListener("keydown", function (event) {
+    var currentIndex = Array.prototype.indexOf.call(locationTabs, tab);
+    var nextIndex = currentIndex;
+
+    if (event.key === "ArrowRight") {
+      nextIndex = (currentIndex + 1) % locationTabs.length;
+    } else if (event.key === "ArrowLeft") {
+      nextIndex = (currentIndex - 1 + locationTabs.length) % locationTabs.length;
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+    locationTabs[nextIndex].focus();
+    locationTabs[nextIndex].click();
+  });
+});
+
+document.querySelectorAll(".location-panel").forEach(function (panel) {
+  var track = panel.querySelector(".location-track");
+  var slides = panel.querySelectorAll(".location-slide");
+  var count = panel.querySelector(".location-count");
+  var currentSlide = 0;
+
+  function showLocationSlide() {
+    track.style.transform = "translateX(-" + currentSlide * 100 + "%)";
+    count.innerText = (currentSlide + 1) + "/" + slides.length;
+
+    slides.forEach(function (slide, index) {
+      var inactive = index !== currentSlide;
+      slide.setAttribute("aria-hidden", inactive);
+      slide.inert = inactive;
+    });
+  }
+
+  showLocationSlide();
+
+  panel.querySelector(".location-prev").addEventListener("click", function () {
+    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+    showLocationSlide();
+  });
+
+  panel.querySelector(".location-next").addEventListener("click", function () {
+    currentSlide = (currentSlide + 1) % slides.length;
+    showLocationSlide();
+  });
+
+  var gallery = panel.querySelector(".location-gallery-layout");
+  var gallerySlide = gallery.closest(".location-slide");
+  var thumbnails = gallery.querySelectorAll(".location-gallery-thumb");
+  var mainPhoto = gallery.querySelector(".location-gallery-main");
+  var currentPhoto = 0;
+
+  function showGalleryPhoto(index) {
+    currentPhoto = index;
+    var photoNumber = currentPhoto + 1;
+    var photoLabel = "Foto " + photoNumber + " de " + gallery.dataset.location;
+
+    mainPhoto.dataset.photo = photoNumber;
+    mainPhoto.setAttribute("aria-label", photoLabel);
+    mainPhoto.querySelector("span").innerText = photoLabel;
+
+    thumbnails.forEach(function (thumbnail, thumbnailIndex) {
+      thumbnail.setAttribute("aria-pressed", thumbnailIndex === currentPhoto);
+    });
+  }
+
+  thumbnails.forEach(function (thumbnail, index) {
+    thumbnail.addEventListener("click", function () {
+      showGalleryPhoto(index);
+    });
+  });
+
+  showGalleryPhoto(currentPhoto);
+
+  window.setInterval(function () {
+    if (!panel.hidden && !gallerySlide.inert) {
+      showGalleryPhoto((currentPhoto + 1) % thumbnails.length);
+    }
+  }, 5000);
+});
+
 // troca sozinho a cada 6 segundos
 setInterval(function () {
   document.getElementById("next").onclick();

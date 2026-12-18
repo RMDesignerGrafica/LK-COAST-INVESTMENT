@@ -171,6 +171,25 @@ html {
     align-self: center;
   }
 
+  .location-slide {
+    min-height: 340px;
+    padding: 36px 32px;
+  }
+
+  .location-slide-layout {
+    gap: 24px;
+  }
+
+  .location-gallery-layout {
+    gap: 24px;
+  }
+
+  .location-image-placeholder,
+  .location-video-placeholder,
+  .location-gallery-main {
+    min-height: 220px;
+  }
+
   .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
@@ -297,6 +316,55 @@ html {
 
   .market-copy {
     max-width: none;
+  }
+
+  .investment-locations {
+    padding: 8px 22px 56px;
+  }
+
+  .locations-heading {
+    width: calc(100% + 44px);
+    height: auto;
+    min-height: 240px;
+    margin: 0 0 24px -22px;
+    padding: 80px 22px 40px;
+  }
+
+  .location-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .location-tab {
+    min-height: 48px;
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .location-slide {
+    min-height: 0;
+    padding: 32px 22px;
+  }
+
+  .location-slide-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .location-gallery-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .location-image-placeholder,
+  .location-video-placeholder,
+  .location-gallery-main {
+    min-height: 220px;
+  }
+
+  .location-controls {
+    padding: 10px 16px;
   }
 
   .big-text {
