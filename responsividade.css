@@ -186,6 +186,7 @@ html {
 
   .location-image-placeholder,
   .location-video-placeholder,
+  .location-video,
   .location-gallery-main {
     min-height: 220px;
   }
@@ -359,6 +360,7 @@ html {
 
   .location-image-placeholder,
   .location-video-placeholder,
+  .location-video,
   .location-gallery-main {
     min-height: 220px;
   }
