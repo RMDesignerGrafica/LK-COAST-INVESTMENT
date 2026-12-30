@@ -187,6 +187,8 @@ html {
   .location-image-placeholder,
   .location-video-placeholder,
   .location-video,
+  .location-image,
+  .location-videos,
   .location-gallery-main {
     min-height: 220px;
   }
@@ -338,35 +340,83 @@ html {
   }
 
   .location-tab {
+    display: grid;
+    min-width: 0;
     min-height: 48px;
     padding: 10px;
     font-size: 13px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  .location-slider {
+    min-width: 0;
+    transition: height 0.25s ease;
+  }
+
+  .location-track {
+    align-items: flex-start;
   }
 
   .location-slide {
+    align-self: flex-start;
     min-height: 0;
-    padding: 32px 22px;
+    padding: 26px 18px;
   }
 
   .location-slide-layout {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
+    gap: 18px;
+    min-width: 0;
   }
 
   .location-gallery-layout {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
+    gap: 18px;
+    min-width: 0;
+  }
+
+  .location-slide-copy,
+  .location-gallery-copy {
+    min-width: 0;
   }
 
   .location-image-placeholder,
   .location-video-placeholder,
-  .location-video,
+  .location-image,
+  .location-gallery-main {
+    min-height: 0;
+  }
+
+  .location-video {
+    min-height: 220px;
+  }
+
+  .location-videos {
+    min-height: 220px;
+  }
+
+  .location-videos video {
+    min-height: 220px;
+  }
+
   .location-gallery-main {
     min-height: 220px;
   }
 
+  #panel-prea .location-gallery-thumbnails {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 18px;
+  }
+
   .location-controls {
     padding: 10px 16px;
+  }
+
+  .location-controls button {
+    flex: 0 0 40px;
   }
 
   .big-text {

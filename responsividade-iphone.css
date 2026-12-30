@@ -65,6 +65,18 @@
     padding-left: 28px;
   }
 
+  .investment-locations {
+    padding-right: 28px;
+    padding-left: 28px;
+  }
+
+  .locations-heading {
+    width: calc(100% + 56px);
+    margin-left: -28px;
+    padding-right: 28px;
+    padding-left: 28px;
+  }
+
   .about,
   .contact {
     padding-right: 28px;

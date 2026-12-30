@@ -68,6 +68,43 @@ document.getElementById("prev").onclick = function () {
 // ---------- Locais de investimento ----------
 var locationTabs = document.querySelectorAll(".location-tab");
 
+function updateLocationSliderHeight(panel) {
+  var slider = panel.querySelector(".location-slider");
+
+  if (!window.matchMedia("(max-width: 600px)").matches) {
+    slider.style.height = "";
+    return;
+  }
+
+  var activeSlide = panel.querySelector(".location-slide:not([inert])");
+  if (activeSlide) {
+    slider.style.height = activeSlide.offsetHeight + "px";
+  }
+}
+
+function updateLocationVideoPlayback(panel) {
+  panel.querySelectorAll(".location-slide").forEach(function (slide) {
+    var video = slide.querySelector("video");
+    if (!video) {
+      return;
+    }
+
+    if (panel.hidden || slide.inert) {
+      video.pause();
+      return;
+    }
+
+    var playback = video.play();
+    if (playback) {
+      playback.catch(function (error) {
+        if (error.name !== "NotAllowedError") {
+          console.error("Não foi possível reproduzir o vídeo do slide.", error);
+        }
+      });
+    }
+  });
+}
+
 locationTabs.forEach(function (tab) {
   tab.addEventListener("click", function () {
     locationTabs.forEach(function (otherTab) {
@@ -79,6 +116,10 @@ locationTabs.forEach(function (tab) {
 
     document.querySelectorAll(".location-panel").forEach(function (panel) {
       panel.hidden = panel.dataset.panel !== tab.dataset.location;
+      if (!panel.hidden) {
+        updateLocationSliderHeight(panel);
+      }
+      updateLocationVideoPlayback(panel);
     });
   });
 
@@ -115,6 +156,9 @@ document.querySelectorAll(".location-panel").forEach(function (panel) {
       slide.setAttribute("aria-hidden", inactive);
       slide.inert = inactive;
     });
+
+    updateLocationSliderHeight(panel);
+    updateLocationVideoPlayback(panel);
   }
 
   showLocationSlide();
@@ -162,6 +206,12 @@ document.querySelectorAll(".location-panel").forEach(function (panel) {
       showGalleryPhoto((currentPhoto + 1) % thumbnails.length);
     }
   }, 5000);
+});
+
+window.addEventListener("resize", function () {
+  document.querySelectorAll(".location-panel:not([hidden])").forEach(function (panel) {
+    updateLocationSliderHeight(panel);
+  });
 });
 
 // troca sozinho a cada 6 segundos
