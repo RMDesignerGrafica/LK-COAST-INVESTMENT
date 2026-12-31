@@ -749,6 +749,56 @@ nav a:focus-visible::after {
   display: none;
 }
 
+#panel-flexeiras .location-gallery-thumb,
+#panel-flexeiras .location-gallery-main {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+#panel-flexeiras .location-image {
+  background-image: url("Midia/Flexeiras/Flexeiras%201.jpg");
+}
+
+#panel-flexeiras .location-image-secondary {
+  background-image: url("Midia/Flexeiras/Flexeiras%202.jpeg");
+}
+
+#panel-flexeiras .location-gallery-thumb:nth-child(1),
+#panel-flexeiras .location-gallery-main[data-photo="1"] {
+  background-image: url("Midia/Flexeiras/imagem%20(1).jpeg");
+}
+
+#panel-flexeiras .location-gallery-thumb:nth-child(2),
+#panel-flexeiras .location-gallery-main[data-photo="2"] {
+  background-image: url("Midia/Flexeiras/imagem%20(2).jpeg");
+}
+
+#panel-flexeiras .location-gallery-thumb:nth-child(3),
+#panel-flexeiras .location-gallery-main[data-photo="3"] {
+  background-image: url("Midia/Flexeiras/imagem%20(3).jpeg");
+}
+
+#panel-flexeiras .location-gallery-thumb:nth-child(4),
+#panel-flexeiras .location-gallery-main[data-photo="4"] {
+  background-image: url("Midia/Flexeiras/imagem%20(4).jpeg");
+}
+
+#panel-flexeiras .location-gallery-thumb:nth-child(5),
+#panel-flexeiras .location-gallery-main[data-photo="5"] {
+  background-image: url("Midia/Flexeiras/imagem%20(5).jpeg");
+}
+
+#panel-flexeiras .location-gallery-thumb:nth-child(6),
+#panel-flexeiras .location-gallery-main[data-photo="6"] {
+  background-image: url("Midia/Flexeiras/imagem%20(6).jpeg");
+}
+
+#panel-flexeiras .location-gallery-thumb span,
+#panel-flexeiras .location-gallery-main span {
+  display: none;
+}
+
 .location-video-placeholder::before {
   display: grid;
   width: 56px;
