@@ -1,3 +1,79 @@
+try {
+  var gtranslatePreferences = JSON.parse(
+    window.localStorage.getItem("__GT_TRANSLATE_LANGS") || "null"
+  );
+
+  if (
+    gtranslatePreferences &&
+    typeof gtranslatePreferences === "object" &&
+    !Array.isArray(gtranslatePreferences) &&
+    gtranslatePreferences.srcLang !== "pt"
+  ) {
+    gtranslatePreferences.srcLang = "pt";
+    window.localStorage.setItem(
+      "__GT_TRANSLATE_LANGS",
+      JSON.stringify(gtranslatePreferences)
+    );
+  }
+} catch (error) {
+  console.error("Não foi possível atualizar a preferência de idioma salva.", error);
+}
+
+var interfaceTranslations = {
+  pt: {
+    openMenu: "Abrir menu",
+    closeMenu: "Fechar menu",
+    photoLabel: "Foto {number} de {location}",
+    emailStatus: "Abrindo seu aplicativo de e-mail para enviar a mensagem...",
+    institutionalContact: "Imagem do contato institucional",
+    investmentContact: "Imagem de investimentos e oportunidades",
+    directorContact: "Imagem da diretoria"
+  },
+  en: {
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    photoLabel: "Photo {number} of {location}",
+    emailStatus: "Opening your email app to send the message...",
+    institutionalContact: "Institutional contact image",
+    investmentContact: "Investment and opportunities image",
+    directorContact: "Management image"
+  },
+  es: {
+    openMenu: "Abrir menú",
+    closeMenu: "Cerrar menú",
+    photoLabel: "Foto {number} de {location}",
+    emailStatus: "Abriendo tu aplicación de correo electrónico para enviar el mensaje...",
+    institutionalContact: "Imagen del contacto institucional",
+    investmentContact: "Imagen de inversiones y oportunidades",
+    directorContact: "Imagen de la dirección"
+  },
+  ar: {
+    openMenu: "فتح القائمة",
+    closeMenu: "إغلاق القائمة",
+    photoLabel: "الصورة {number} من {location}",
+    emailStatus: "جارٍ فتح تطبيق البريد الإلكتروني لإرسال الرسالة...",
+    institutionalContact: "صورة جهة الاتصال المؤسسية",
+    investmentContact: "صورة الاستثمارات والفرص",
+    directorContact: "صورة الإدارة"
+  },
+  "zh-TW": {
+    openMenu: "開啟選單",
+    closeMenu: "關閉選單",
+    photoLabel: "第 {number} 張 {location} 照片",
+    emailStatus: "正在開啟電子郵件應用程式以傳送訊息...",
+    institutionalContact: "機構聯絡圖片",
+    investmentContact: "投資與機會圖片",
+    directorContact: "管理團隊圖片"
+  }
+};
+
+function getInterfaceText(key) {
+  var selectedLanguage = document.querySelector(".gtranslate_wrapper .gt-current-lang");
+  var language = selectedLanguage ? selectedLanguage.dataset.gtLang : "pt";
+  var translations = interfaceTranslations[language] || interfaceTranslations.pt;
+  return translations[key] || interfaceTranslations.pt[key];
+}
+
 // ---------- Elementos ----------
 var header = document.getElementById("header");
 var menuBtn = document.getElementById("menu-btn");
@@ -17,7 +93,7 @@ window.onscroll = function () {
 menuBtn.onclick = function () {
   var aberto = menu.classList.toggle("aberto");
   menuBtn.setAttribute("aria-expanded", aberto);
-  menuBtn.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+  menuBtn.setAttribute("aria-label", getInterfaceText(aberto ? "closeMenu" : "openMenu"));
   menuBtn.innerText = aberto ? "×" : "☰";
 };
 
@@ -27,7 +103,7 @@ var links = menu.getElementsByTagName("a");
 function fecharMenu() {
   menu.classList.remove("aberto");
   menuBtn.setAttribute("aria-expanded", "false");
-  menuBtn.setAttribute("aria-label", "Abrir menu");
+  menuBtn.setAttribute("aria-label", getInterfaceText("openMenu"));
   menuBtn.innerText = "☰";
 }
 
@@ -182,7 +258,9 @@ document.querySelectorAll(".location-panel").forEach(function (panel) {
   function showGalleryPhoto(index) {
     currentPhoto = index;
     var photoNumber = currentPhoto + 1;
-    var photoLabel = "Foto " + photoNumber + " de " + gallery.dataset.location;
+    var photoLabel = getInterfaceText("photoLabel")
+      .replace("{number}", photoNumber)
+      .replace("{location}", gallery.dataset.location);
 
     mainPhoto.dataset.photo = photoNumber;
     mainPhoto.setAttribute("aria-label", photoLabel);
@@ -226,7 +304,13 @@ var contactImage = document.querySelector(".contact-img");
 recipientOptions.forEach(function (option) {
   option.addEventListener("change", function () {
     contactImage.src = option.dataset.image;
-    contactImage.alt = option.dataset.imageAlt;
+    var altLabelKeys = {
+      "Imagem do contato institucional": "institutionalContact",
+      "Imagem de investimentos e oportunidades": "investmentContact",
+      "Imagem da diretoria": "directorContact"
+    };
+    var altLabelKey = altLabelKeys[option.dataset.imageAlt];
+    contactImage.alt = altLabelKey ? getInterfaceText(altLabelKey) : option.dataset.imageAlt;
   });
 });
 
@@ -263,6 +347,6 @@ document.getElementById("contact-form").onsubmit = function (e) {
     "\n\nMensagem:\n" + (mensagem || "Sem mensagem adicional.")
   );
 
-  msg.innerText = "Abrindo seu aplicativo de e-mail para enviar a mensagem...";
+  msg.innerText = getInterfaceText("emailStatus");
   window.location.href = "mailto:" + destinatario + "?subject=" + assunto + "&body=" + corpo;
 };

@@ -137,6 +137,14 @@ html {
     white-space: normal;
   }
 
+  .gtranslate_wrapper {
+    gap: 10px;
+  }
+
+  .gtranslate_wrapper a.glink img {
+    width: 44px !important;
+  }
+
   .slider-controls {
     bottom: 28px;
     left: 32px;
@@ -277,6 +285,19 @@ html {
     font-size: 11px;
     letter-spacing: 0.8px;
     text-align: center;
+  }
+
+  .gtranslate_wrapper {
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .gtranslate_wrapper a.glink {
+    padding: 4px;
+  }
+
+  .gtranslate_wrapper a.glink img {
+    width: 40px !important;
   }
 
   .slider-controls {
